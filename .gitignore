@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+venv/
+venv*/
+.venv/
+env/
+
+# Environment/local config
+.env
+.env.*
+!.env.example
+
+# Flask/runtime files
+instance/
+static/uploads/
+
+# Training data and generated model artifacts
+dataset/DATASET/
+dataset/TEST/
+dataset/train/
+dataset/val/
+model/*.h5
+model/*.keras
+model/*.tflite
+model/*.pkl
+model/*.joblib
+
+# Generated charts/metrics can be recreated by training
+static/charts/*.png
+model/training_metrics.*
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
