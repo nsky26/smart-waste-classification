@@ -109,6 +109,42 @@ Open:
 http://localhost:5000
 ```
 
+## Deploy to Railway
+
+This app is ready for Railway with:
+
+- `Procfile` for the production start command
+- `runtime.txt` to use Python 3.11
+- `/health` endpoint for optional Railway health checks
+
+Install and log in to the Railway CLI:
+
+```bash
+npm install -g @railway/cli
+railway login
+```
+
+Create/link a Railway project, then deploy from this folder:
+
+```bash
+railway init
+railway up --no-gitignore
+```
+
+Use `--no-gitignore` because the trained model file is intentionally ignored by Git:
+
+```text
+model/waste_classifier.h5
+```
+
+The `.railwayignore` file keeps local-only folders like `venv311`, datasets, and uploads out of the deployment while still allowing the model file to be uploaded.
+
+After deployment, open the Railway service settings and generate a public domain. Optionally set the healthcheck path to:
+
+```text
+/health
+```
+
 ## API
 
 ### Upload Image
